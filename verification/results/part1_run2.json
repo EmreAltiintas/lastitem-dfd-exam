@@ -1,0 +1,79 @@
+{
+ "0_naive_no_check_RC": {
+  "read_a": 1,
+  "read_b": 1,
+  "b": "committed",
+  "final": {
+   "stock": -1,
+   "orders": 2
+  }
+ },
+ "0_naive_with_check_RC": {
+  "read_a": 1,
+  "read_b": 1,
+  "b": {
+   "sqlstate": "23514",
+   "msg": "ERROR:  new row for relation \"product\" violates check constraint \"product_stock_check\""
+  },
+  "final": {
+   "stock": 0,
+   "orders": 1
+  }
+ },
+ "A_conditional_RC": {
+  "a_rows": 1,
+  "b_blocked_while_a_open": true,
+  "b_rows": 0,
+  "b_wait_secs": 1.0,
+  "final": {
+   "stock": 0,
+   "orders": 1
+  }
+ },
+ "B_for_update_RC": {
+  "a_sees": 1,
+  "b_blocked_while_a_open": true,
+  "b_sees_after_wait": 0,
+  "b_wait_secs": 1.0,
+  "final": {
+   "stock": 0,
+   "orders": 1
+  }
+ },
+ "C_repeatable_read": {
+  "a_read": 1,
+  "b_read": 1,
+  "b_first_try": {
+   "sqlstate": "40001",
+   "msg": "ERROR:  could not serialize access due to concurrent update"
+  },
+  "b_retry_read": 0,
+  "final": {
+   "stock": 0,
+   "orders": 1
+  }
+ },
+ "C_serializable": {
+  "a_read": 1,
+  "b_read": 1,
+  "b_first_try": {
+   "sqlstate": "40001",
+   "msg": "ERROR:  could not serialize access due to concurrent update"
+  },
+  "b_retry_read": 0,
+  "final": {
+   "stock": 0,
+   "orders": 1
+  }
+ },
+ "C2_ssi_write_skew": {
+  "b": {
+   "sqlstate": "40001",
+   "msg": "ERROR:  could not serialize access due to read/write dependencies among transactions"
+  },
+  "final": {
+   "stock": 1,
+   "orders": 1
+  }
+ }
+}

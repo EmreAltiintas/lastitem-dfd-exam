@@ -1,0 +1,28 @@
+{
+ "run": 2,
+ "postgres_version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+ "isolation_level": "read committed",
+ "timestamp": "2026-12-21T10:59:35",
+ "case1": {
+  "start_stock": 2,
+  "condition": "stock > 0",
+  "isolation_a": "read committed",
+  "isolation_b": "read committed",
+  "a_rows": 1,
+  "b_blocked": true,
+  "b_rows": 1,
+  "b_wait_secs": 1.0,
+  "final_stock": 0
+ },
+ "case2": {
+  "start_stock": 1,
+  "condition": "stock = 1",
+  "isolation_a": "read committed",
+  "isolation_b": "read committed",
+  "a_rows": 1,
+  "b_blocked": true,
+  "b_rows": 0,
+  "b_wait_secs": 1.0,
+  "final_stock": 0
+ }
+}

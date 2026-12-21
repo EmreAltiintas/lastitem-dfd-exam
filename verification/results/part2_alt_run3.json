@@ -1,0 +1,29 @@
+{
+ "promote_method": "pg_promote",
+ "d4_mode": "partition",
+ "server_version": "17.11 (Debian 17.11-1.pgdg13+2)",
+ "D1_write_on_standby": {
+  "sqlstate": "25006",
+  "msg": "ERROR:  cannot execute UPDATE in a read-only transaction"
+ },
+ "D2_primary_after_sale": 0,
+ "D2_standby_read_during_pause": 1,
+ "D2_secs_until_standby_sees_0": 0.01,
+ "D4_sync_state": [
+  [
+   "sync"
+  ]
+ ],
+ "D4_sale_finished_after_5s_with_standby_down": false,
+ "D4_sale_total_secs_until_standby_back": 6.7,
+ "D4_result": 1,
+ "D4_secs_until_standby_sees_0": 0.0,
+ "D3_pg_promote_result": true,
+ "D3_standby_in_recovery_after_promote": false,
+ "D3_customer_A_on_old_primary_rows": 1,
+ "D3_customer_B_on_promoted_standby_rows": 1,
+ "D3_stock_primary": 0,
+ "D3_stock_standby": 0,
+ "D3_orders_primary": 1,
+ "D3_orders_standby": 1
+}
